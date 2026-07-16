@@ -1,0 +1,1196 @@
+﻿[1m============================= test session starts =============================[0m
+platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend
+configfile: pytest.ini
+plugins: anyio-4.14.1, langsmith-0.9.7, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+[1mcollecting ... [0mcollected 442 items
+
+tests/test_analytics.py::TestAnalyticsSummaryEmpty::test_returns_200 [32mPASSED[0m[33m [  0%][0m
+tests/test_analytics.py::TestAnalyticsSummaryEmpty::test_all_counts_zero_when_no_leads [32mPASSED[0m[33m [  0%][0m
+tests/test_analytics.py::TestAnalyticsSummaryEmpty::test_rates_zero_when_no_leads [32mPASSED[0m[33m [  0%][0m
+tests/test_analytics.py::TestAnalyticsSummaryWithData::test_counts_leads_by_status [32mPASSED[0m[33m [  0%][0m
+tests/test_analytics.py::TestAnalyticsSummaryWithData::test_qualification_rate_calculation [32mPASSED[0m[33m [  1%][0m
+tests/test_analytics.py::TestAnalyticsSummaryWithData::test_avg_score_only_counts_scored_leads [32mPASSED[0m[33m [  1%][0m
+tests/test_analytics.py::TestAnalyticsSummaryWithData::test_draft_counts [32mPASSED[0m[33m [  1%][0m
+tests/test_analytics.py::TestAnalyticsSummaryWithData::test_disqualified_includes_classification_disqualify [32mPASSED[0m[33m [  1%][0m
+tests/test_analytics.py::TestAnalyticsSummaryWithData::test_other_user_leads_not_counted [32mPASSED[0m[33m [  2%][0m
+tests/test_analytics.py::TestPipelineBreakdown::test_returns_200 [32mPASSED[0m[33m  [  2%][0m
+tests/test_analytics.py::TestPipelineBreakdown::test_empty_pipeline [32mPASSED[0m[33m [  2%][0m
+tests/test_analytics.py::TestPipelineBreakdown::test_counts_grouped_by_status [32mPASSED[0m[33m [  2%][0m
+tests/test_analytics.py::TestPipelineBreakdown::test_missing_statuses_not_in_response [32mPASSED[0m[33m [  2%][0m
+tests/test_analytics.py::TestPipelineBreakdown::test_other_user_leads_excluded [32mPASSED[0m[33m [  3%][0m
+tests/test_analytics.py::TestAnalyticsAuthGuard::test_summary_requires_auth [32mPASSED[0m[33m [  3%][0m
+tests/test_analytics.py::TestAnalyticsAuthGuard::test_pipeline_requires_auth [32mPASSED[0m[33m [  3%][0m
+tests/test_auth_service.py::TestCreateUser::test_creates_user_with_correct_fields [32mPASSED[0m[33m [  3%][0m
+tests/test_auth_service.py::TestCreateUser::test_email_is_lowercased [32mPASSED[0m[33m [  4%][0m
+tests/test_auth_service.py::TestCreateUser::test_full_name_none_defaults_to_email_prefix [32mPASSED[0m[33m [  4%][0m
+tests/test_auth_service.py::TestCreateUser::test_user_is_flushed_has_id [32mPASSED[0m[33m [  4%][0m
+tests/test_auth_service.py::TestGetUserByEmail::test_returns_user_when_found [32mPASSED[0m[33m [  4%][0m
+tests/test_auth_service.py::TestGetUserByEmail::test_returns_none_when_not_found [32mPASSED[0m[33m [  4%][0m
+tests/test_auth_service.py::TestGetUserByEmail::test_lookup_is_case_insensitive [32mPASSED[0m[33m [  5%][0m
+tests/test_auth_service.py::TestAuthenticateUser::test_returns_user_on_valid_credentials [32mPASSED[0m[33m [  5%][0m
+tests/test_auth_service.py::TestAuthenticateUser::test_returns_none_on_wrong_password [32mPASSED[0m[33m [  5%][0m
+tests/test_auth_service.py::TestAuthenticateUser::test_returns_none_on_unknown_email [32mPASSED[0m[33m [  5%][0m
+tests/test_auth_service.py::TestAuthenticateUser::test_timing_safe_on_unknown_email [32mPASSED[0m[33m [  6%][0m
+tests/test_auth_service.py::TestUpdateUser::test_updates_display_name [32mPASSED[0m[33m [  6%][0m
+tests/test_auth_service.py::TestUpdateUser::test_updates_email [32mPASSED[0m[33m    [  6%][0m
+tests/test_auth_service.py::TestUpdateUser::test_updates_password [32mPASSED[0m[33m [  6%][0m
+tests/test_auth_service.py::TestUpdateUser::test_updates_is_active [32mPASSED[0m[33m [  7%][0m
+tests/test_auth_service.py::TestUpdateUser::test_partial_update_does_not_wipe_other_fields [32mPASSED[0m[33m [  7%][0m
+tests/test_auth_service.py::TestUpdateUser::test_none_values_not_applied [32mPASSED[0m[33m [  7%][0m
+tests/test_auth_service.py::TestSecurityUtils::test_create_access_token_returns_string [32mPASSED[0m[33m [  7%][0m
+tests/test_auth_service.py::TestSecurityUtils::test_created_token_is_decodable [32mPASSED[0m[33m [  7%][0m
+tests/test_auth_service.py::TestSecurityUtils::test_verify_password_correct [32mPASSED[0m[33m [  8%][0m
+tests/test_auth_service.py::TestSecurityUtils::test_verify_password_wrong [32mPASSED[0m[33m [  8%][0m
+tests/test_auth_service.py::TestSecurityUtils::test_get_password_hash_produces_bcrypt [32mPASSED[0m[33m [  8%][0m
+tests/test_auth_service.py::TestJWTFunctions::test_create_and_decode_roundtrip [32mPASSED[0m[33m [  8%][0m
+tests/test_auth_service.py::TestJWTFunctions::test_decode_returns_none_for_invalid_token [32mPASSED[0m[33m [  9%][0m
+tests/test_auth_service.py::TestJWTFunctions::test_decode_returns_none_for_tampered_token [32mPASSED[0m[33m [  9%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_imports_all_valid_rows [32mPASSED[0m[33m [  9%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_created_leads_have_correct_fields [32mPASSED[0m[33m [  9%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_lead_owner_is_current_user [32mPASSED[0m[33m [  9%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_only_name_column_required [32mPASSED[0m[33m [ 10%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_audit_log_created_for_each_lead [32mPASSED[0m[33m [ 10%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_import_with_extra_columns_ignored [32mPASSED[0m[33m [ 10%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_bom_prefixed_csv [32mPASSED[0m[33m [ 10%][0m
+tests/test_csv_import.py::TestCSVImportHappyPath::test_whitespace_trimmed_from_fields [32mPASSED[0m[33m [ 11%][0m
+tests/test_csv_import.py::TestCSVImportPartialErrors::test_skips_rows_with_missing_name [32mPASSED[0m[33m [ 11%][0m
+tests/test_csv_import.py::TestCSVImportPartialErrors::test_error_message_contains_row_number [32mPASSED[0m[33m [ 11%][0m
+tests/test_csv_import.py::TestCSVImportPartialErrors::test_all_bad_rows_returns_zero_imported [32mPASSED[0m[33m [ 11%][0m
+tests/test_csv_import.py::TestCSVImportValidation::test_rejects_non_csv_extension [32mPASSED[0m[33m [ 11%][0m
+tests/test_csv_import.py::TestCSVImportValidation::test_rejects_empty_csv [32mPASSED[0m[33m [ 12%][0m
+tests/test_csv_import.py::TestCSVImportValidation::test_rejects_csv_exceeding_row_limit [32mPASSED[0m[33m [ 12%][0m
+tests/test_csv_import.py::TestCSVImportValidation::test_requires_authentication [32mPASSED[0m[33m [ 12%][0m
+tests/test_email_draft_agent.py::TestEmailDraftResult::test_to_dict_keys [32mPASSED[0m[33m [ 12%][0m
+tests/test_email_draft_agent.py::TestEmailDraftResult::test_draft_id_serialised_as_string [32mPASSED[0m[33m [ 13%][0m
+tests/test_email_draft_agent.py::TestEmailDraftResult::test_status_is_pending_approval [32mPASSED[0m[33m [ 13%][0m
+tests/test_email_draft_agent.py::TestEmailDraftResult::test_immutable [32mPASSED[0m[33m [ 13%][0m
+tests/test_email_draft_agent.py::TestTruncateToWordLimit::test_short_text_unchanged [32mPASSED[0m[33m [ 13%][0m
+tests/test_email_draft_agent.py::TestTruncateToWordLimit::test_text_at_exact_limit_unchanged [32mPASSED[0m[33m [ 14%][0m
+tests/test_email_draft_agent.py::TestTruncateToWordLimit::test_over_limit_truncated [32mPASSED[0m[33m [ 14%][0m
+tests/test_email_draft_agent.py::TestTruncateToWordLimit::test_truncated_text_ends_with_ellipsis [32mPASSED[0m[33m [ 14%][0m
+tests/test_email_draft_agent.py::TestTruncateToWordLimit::test_empty_string [32mPASSED[0m[33m [ 14%][0m
+tests/test_email_draft_agent.py::TestTruncateToWordLimit::test_single_word_not_truncated [32mPASSED[0m[33m [ 14%][0m
+tests/test_email_draft_agent.py::TestCountWords::test_simple [32mPASSED[0m[33m      [ 15%][0m
+tests/test_email_draft_agent.py::TestCountWords::test_empty [32mPASSED[0m[33m       [ 15%][0m
+tests/test_email_draft_agent.py::TestCountWords::test_extra_spaces [32mPASSED[0m[33m [ 15%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_contains_lead_context_tags [32mPASSED[0m[33m [ 15%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_contains_company [32mPASSED[0m[33m [ 16%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_contains_industry [32mPASSED[0m[33m [ 16%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_contains_role [32mPASSED[0m[33m [ 16%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_contains_buying_signals [32mPASSED[0m[33m [ 16%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_empty_signals_shows_none [32mPASSED[0m[33m [ 16%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_injection_in_company_sanitised [32mPASSED[0m[33m [ 17%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_injection_in_role_sanitised [32mPASSED[0m[33m [ 17%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_injection_in_buying_signal_sanitised [32mPASSED[0m[33m [ 17%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_identity_fields_stripped_before_message [32mPASSED[0m[33m [ 17%][0m
+tests/test_email_draft_agent.py::TestBuildUserMessage::test_missing_fields_show_not_provided [32mPASSED[0m[33m [ 18%][0m
+tests/test_email_draft_agent.py::TestBuildSafeContext::test_enrichment_role_takes_priority [32mPASSED[0m[33m [ 18%][0m
+tests/test_email_draft_agent.py::TestBuildSafeContext::test_lead_job_title_used_when_enrichment_role_absent [32mPASSED[0m[33m [ 18%][0m
+tests/test_email_draft_agent.py::TestBuildSafeContext::test_enrichment_industry_overrides_lead [32mPASSED[0m[33m [ 18%][0m
+tests/test_email_draft_agent.py::TestBuildSafeContext::test_identity_fields_absent_from_context [32mPASSED[0m[33m [ 19%][0m
+tests/test_email_draft_agent.py::TestBuildSafeContext::test_buying_signals_included [32mPASSED[0m[33m [ 19%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_valid_json_returns_subject_and_body [32mPASSED[0m[33m [ 19%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_invalid_json_raises_value_error [32mPASSED[0m[33m [ 19%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_empty_subject_raises_value_error [32mPASSED[0m[33m [ 19%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_whitespace_only_subject_raises [32mPASSED[0m[33m [ 20%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_empty_body_raises_value_error [32mPASSED[0m[33m [ 20%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_subject_truncated_when_over_limit [32mPASSED[0m[33m [ 20%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_subject_at_exact_limit_not_truncated [32mPASSED[0m[33m [ 20%][0m
+tests/test_email_draft_agent.py::TestParseAndValidate::test_body_whitespace_stripped [32mPASSED[0m[33m [ 21%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_successful_draft_generation [32mPASSED[0m[33m [ 21%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_draft_persisted_in_database [32mPASSED[0m[33m [ 21%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_draft_approved_false [32mPASSED[0m[33m [ 21%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_draft_sent_false [32mPASSED[0m[33m [ 21%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_draft_edited_false [32mPASSED[0m[33m [ 22%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_draft_linked_to_correct_lead [32mPASSED[0m[33m [ 22%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_result_to_dict_shape [32mPASSED[0m[33m [ 22%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_body_over_word_limit_truncated [32mPASSED[0m[33m [ 22%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_body_under_word_limit_not_truncated [32mPASSED[0m[33m [ 23%][0m
+tests/test_email_draft_agent.py::TestGenerateAsync::test_body_at_exact_word_limit_not_truncated [32mPASSED[0m[33m [ 23%][0m
+tests/test_email_draft_agent.py::TestPromptInjection::test_injection_in_company_does_not_reach_api_raw [32mPASSED[0m[33m [ 23%][0m
+tests/test_email_draft_agent.py::TestPromptInjection::test_injection_in_buying_signals_sanitised [32mPASSED[0m[33m [ 23%][0m
+tests/test_email_draft_agent.py::TestPromptInjection::test_identity_fields_never_reach_api [32mPASSED[0m[33m [ 23%][0m
+tests/test_email_draft_agent.py::TestPromptInjection::test_ai_score_never_mentioned_in_prompt [32mPASSED[0m[33m [ 24%][0m
+tests/test_email_draft_agent.py::TestRetryBehaviour::test_invalid_json_first_attempt_valid_second [32mPASSED[0m[33m [ 24%][0m
+tests/test_email_draft_agent.py::TestRetryBehaviour::test_all_attempts_invalid_json_raises_value_error [32mPASSED[0m[33m [ 24%][0m
+tests/test_email_draft_agent.py::TestRetryBehaviour::test_zero_retries_fails_immediately_on_bad_json [32mPASSED[0m[33m [ 24%][0m
+tests/test_email_draft_agent.py::TestRetryBehaviour::test_openai_auth_error_not_retried [32mPASSED[0m[33m [ 25%][0m
+tests/test_email_draft_agent.py::TestRetryBehaviour::test_no_draft_persisted_when_all_retries_fail [32mPASSED[0m[33m [ 25%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_returns_200 [32mPASSED[0m[33m  [ 25%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_empty_list [32mPASSED[0m[33m   [ 25%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_returns_own_drafts [32mPASSED[0m[33m [ 26%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_filter_pending [32mPASSED[0m[33m [ 26%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_filter_sent [32mPASSED[0m[33m  [ 26%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_pagination_skip_limit [32mPASSED[0m[33m [ 26%][0m
+tests/test_email_drafts_api.py::TestListDrafts::test_response_shape [32mPASSED[0m[33m [ 26%][0m
+tests/test_email_drafts_api.py::TestGetDraft::test_returns_200 [32mPASSED[0m[33m    [ 27%][0m
+tests/test_email_drafts_api.py::TestGetDraft::test_404_on_wrong_owner [32mPASSED[0m[33m [ 27%][0m
+tests/test_email_drafts_api.py::TestGetDraft::test_404_on_wrong_owner [31mERROR[0m[31m [ 27%][0m
+
+=================================== ERRORS ====================================
+[31m[1m__________ ERROR at teardown of TestGetDraft.test_404_on_wrong_owner __________[0m
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000001A21A6A8BB0>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000001A21A545550>
+parameters = [()]
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_exec_single_context[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        dialect: Dialect,[90m[39;49;00m
+        context: ExecutionContext,[90m[39;49;00m
+        statement: Union[[96mstr[39;49;00m, Compiled],[90m[39;49;00m
+        parameters: Optional[_AnyMultiExecuteParams],[90m[39;49;00m
+    ) -> CursorResult[Any]:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""continue the _execute_context() method for a single DBAPI[39;49;00m
+    [33m    cursor.execute() or cursor.executemany() call.[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [94mif[39;49;00m dialect.bind_typing [95mis[39;49;00m BindTyping.SETINPUTSIZES:[90m[39;49;00m
+            generic_setinputsizes = context._prepare_set_input_sizes()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m generic_setinputsizes:[90m[39;49;00m
+                [94mtry[39;49;00m:[90m[39;49;00m
+                    dialect.do_set_input_sizes([90m[39;49;00m
+                        context.cursor, generic_setinputsizes, context[90m[39;49;00m
+                    )[90m[39;49;00m
+                [94mexcept[39;49;00m [96mBaseException[39;49;00m [94mas[39;49;00m e:[90m[39;49;00m
+                    [96mself[39;49;00m._handle_dbapi_exception([90m[39;49;00m
+                        e, [96mstr[39;49;00m(statement), parameters, [94mNone[39;49;00m, context[90m[39;49;00m
+                    )[90m[39;49;00m
+    [90m[39;49;00m
+        cursor, str_statement, parameters = ([90m[39;49;00m
+            context.cursor,[90m[39;49;00m
+            context.statement,[90m[39;49;00m
+            context.parameters,[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        effective_parameters: Optional[_AnyExecuteParams][90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [95mnot[39;49;00m context.executemany:[90m[39;49;00m
+            effective_parameters = parameters[[94m0[39;49;00m][90m[39;49;00m
+        [94melse[39;49;00m:[90m[39;49;00m
+            effective_parameters = parameters[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._has_events [95mor[39;49;00m [96mself[39;49;00m.engine._has_events:[90m[39;49;00m
+            [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dispatch.before_cursor_execute:[90m[39;49;00m
+                str_statement, effective_parameters = fn([90m[39;49;00m
+                    [96mself[39;49;00m,[90m[39;49;00m
+                    cursor,[90m[39;49;00m
+                    str_statement,[90m[39;49;00m
+                    effective_parameters,[90m[39;49;00m
+                    context,[90m[39;49;00m
+                    context.executemany,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._echo:[90m[39;49;00m
+            [96mself[39;49;00m._log_info(str_statement)[90m[39;49;00m
+    [90m[39;49;00m
+            stats = context._get_cache_stats()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.engine.hide_parameters:[90m[39;49;00m
+                [96mself[39;49;00m._log_info([90m[39;49;00m
+                    [33m"[39;49;00m[33m[[39;49;00m[33m%s[39;49;00m[33m] [39;49;00m[33m%r[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    stats,[90m[39;49;00m
+                    sql_util._repr_params([90m[39;49;00m
+                        effective_parameters,[90m[39;49;00m
+                        batches=[94m10[39;49;00m,[90m[39;49;00m
+                        ismulti=context.executemany,[90m[39;49;00m
+                    ),[90m[39;49;00m
+                )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                [96mself[39;49;00m._log_info([90m[39;49;00m
+                    [33m"[39;49;00m[33m[[39;49;00m[33m%s[39;49;00m[33m] [SQL parameters hidden due to hide_parameters=True][39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    stats,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        evt_handled: [96mbool[39;49;00m = [94mFalse[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            [94mif[39;49;00m context.execute_style [95mis[39;49;00m ExecuteStyle.EXECUTEMANY:[90m[39;49;00m
+                effective_parameters = cast([90m[39;49;00m
+                    [33m"[39;49;00m[33m_CoreMultiExecuteParams[39;49;00m[33m"[39;49;00m, effective_parameters[90m[39;49;00m
+                )[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_executemany:[90m[39;49;00m
+                        [94mif[39;49;00m fn([90m[39;49;00m
+                            cursor,[90m[39;49;00m
+                            str_statement,[90m[39;49;00m
+                            effective_parameters,[90m[39;49;00m
+                            context,[90m[39;49;00m
+                        ):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_executemany([90m[39;49;00m
+                        cursor,[90m[39;49;00m
+                        str_statement,[90m[39;49;00m
+                        effective_parameters,[90m[39;49;00m
+                        context,[90m[39;49;00m
+                    )[90m[39;49;00m
+            [94melif[39;49;00m [95mnot[39;49;00m effective_parameters [95mand[39;49;00m context.no_parameters:[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_execute_no_params:[90m[39;49;00m
+                        [94mif[39;49;00m fn(cursor, str_statement, context):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_execute_no_params([90m[39;49;00m
+                        cursor, str_statement, context[90m[39;49;00m
+                    )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                effective_parameters = cast([90m[39;49;00m
+                    [33m"[39;49;00m[33m_CoreSingleExecuteParams[39;49;00m[33m"[39;49;00m, effective_parameters[90m[39;49;00m
+                )[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_execute:[90m[39;49;00m
+                        [94mif[39;49;00m fn([90m[39;49;00m
+                            cursor,[90m[39;49;00m
+                            str_statement,[90m[39;49;00m
+                            effective_parameters,[90m[39;49;00m
+                            context,[90m[39;49;00m
+                        ):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+>                   [96mself[39;49;00m.dialect.do_execute([90m[39;49;00m
+                        cursor, str_statement, effective_parameters, context[90m[39;49;00m
+                    )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+cursor = <sqlite3.Cursor object at 0x000001A21A736AC0>
+statement = 'ROLLBACK TO SAVEPOINT sa_savepoint_2', parameters = ()
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000001A21A6A8BB0>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mdo_execute[39;49;00m([96mself[39;49;00m, cursor, statement, parameters, context=[94mNone[39;49;00m):[90m[39;49;00m
+>       cursor.execute(statement, parameters)[90m[39;49;00m
+[1m[31mE       sqlite3.OperationalError: no such savepoint: sa_savepoint_2[0m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py[0m:952: OperationalError
+
+[33mThe above exception was the direct cause of the following exception:[0m
+
+engine = Engine(sqlite:///:memory:)
+
+    [0m[37m@pytest[39;49;00m.fixture()[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mdb[39;49;00m(engine) -> Generator[Session, [94mNone[39;49;00m, [94mNone[39;49;00m]:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""[39;49;00m
+    [33m    Hermetic: each test rolls back after completion.[39;49;00m
+    [33m[39;49;00m
+    [33m    Uses begin_nested() (savepoint) so that a db.rollback() call inside the[39;49;00m
+    [33m    request handler only rolls back to the savepoint ù not all the way back[39;49;00m
+    [33m    past the seeded test data.  This matches the production pattern where[39;49;00m
+    [33m    each request runs in its own transaction scope.[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        conn = engine.connect()[90m[39;49;00m
+        tx   = conn.begin()          [90m# outer transaction ù rolled back after test[39;49;00m[90m[39;49;00m
+        sess = Session(bind=conn)[90m[39;49;00m
+    [90m[39;49;00m
+        [90m# Every rollback() called by the application code rolls back to here,[39;49;00m[90m[39;49;00m
+        [90m# then a fresh savepoint is started automatically so subsequent queries[39;49;00m[90m[39;49;00m
+        [90m# within the same test still work.[39;49;00m[90m[39;49;00m
+        nested = conn.begin_nested()  [90m# savepoint[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [94mfrom[39;49;00m[90m [39;49;00m[04m[96msqlalchemy[39;49;00m[90m [39;49;00m[94mimport[39;49;00m event [94mas[39;49;00m sa_event  [90m# noqa: PLC0415[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [37m@sa_event[39;49;00m.listens_for(sess, [33m"[39;49;00m[33mafter_transaction_end[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+        [94mdef[39;49;00m[90m [39;49;00m[92mrestart_savepoint[39;49;00m(session, transaction):[90m[39;49;00m
+    [90m        [39;49;00m[33m"""Re-open a savepoint after each rollback so the session stays usable."""[39;49;00m[90m[39;49;00m
+            [94mif[39;49;00m transaction.nested [95mand[39;49;00m [95mnot[39;49;00m transaction._parent.nested:[90m[39;49;00m
+                [90m# only reopen when the innermost nested transaction ends[39;49;00m[90m[39;49;00m
+                session.begin_nested()[90m[39;49;00m
+    [90m[39;49;00m
+        [94myield[39;49;00m sess[90m[39;49;00m
+>       sess.close()[90m[39;49;00m
+
+[1m[31mtests\test_email_drafts_api.py[0m:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.Session object at 0x000001A21A547C50>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mclose[39;49;00m([96mself[39;49;00m) -> [94mNone[39;49;00m:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Close out the transactional resources and ORM objects used by this[39;49;00m
+    [33m    :class:`_orm.Session`.[39;49;00m
+    [33m[39;49;00m
+    [33m    This expunges all ORM objects associated with this[39;49;00m
+    [33m    :class:`_orm.Session`, ends any transaction in progress and[39;49;00m
+    [33m    :term:`releases` any :class:`_engine.Connection` objects which this[39;49;00m
+    [33m    :class:`_orm.Session` itself has checked out from associated[39;49;00m
+    [33m    :class:`_engine.Engine` objects. The operation then leaves the[39;49;00m
+    [33m    :class:`_orm.Session` in a state which it may be used again.[39;49;00m
+    [33m[39;49;00m
+    [33m    .. tip::[39;49;00m
+    [33m[39;49;00m
+    [33m        In the default running mode the :meth:`_orm.Session.close`[39;49;00m
+    [33m        method **does not prevent the Session from being used again**.[39;49;00m
+    [33m        The :class:`_orm.Session` itself does not actually have a[39;49;00m
+    [33m        distinct "closed" state; it merely means[39;49;00m
+    [33m        the :class:`_orm.Session` will release all database connections[39;49;00m
+    [33m        and ORM objects.[39;49;00m
+    [33m[39;49;00m
+    [33m        Setting the parameter :paramref:`_orm.Session.close_resets_only`[39;49;00m
+    [33m        to ``False`` will instead make the ``close`` final, meaning that[39;49;00m
+    [33m        any further action on the session will be forbidden.[39;49;00m
+    [33m[39;49;00m
+    [33m    .. versionchanged:: 1.4  The :meth:`.Session.close` method does not[39;49;00m
+    [33m       immediately create a new :class:`.SessionTransaction` object;[39;49;00m
+    [33m       instead, the new :class:`.SessionTransaction` is created only if[39;49;00m
+    [33m       the :class:`.Session` is used again for a database operation.[39;49;00m
+    [33m[39;49;00m
+    [33m    .. seealso::[39;49;00m
+    [33m[39;49;00m
+    [33m        :ref:`session_closing` - detail on the semantics of[39;49;00m
+    [33m        :meth:`_orm.Session.close` and :meth:`_orm.Session.reset`.[39;49;00m
+    [33m[39;49;00m
+    [33m        :meth:`_orm.Session.reset` - a similar method that behaves like[39;49;00m
+    [33m        ``close()`` with  the parameter[39;49;00m
+    [33m        :paramref:`_orm.Session.close_resets_only` set to ``True``.[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+>       [96mself[39;49;00m._close_impl(invalidate=[94mFalse[39;49;00m)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py[0m:2529: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.Session object at 0x000001A21A547C50>
+invalidate = False, is_reset = False
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_close_impl[39;49;00m([96mself[39;49;00m, invalidate: [96mbool[39;49;00m, is_reset: [96mbool[39;49;00m = [94mFalse[39;49;00m) -> [94mNone[39;49;00m:[90m[39;49;00m
+        [94mif[39;49;00m [95mnot[39;49;00m is_reset [95mand[39;49;00m [96mself[39;49;00m._close_state [95mis[39;49;00m _SessionCloseState.ACTIVE:[90m[39;49;00m
+            [96mself[39;49;00m._close_state = _SessionCloseState.CLOSED[90m[39;49;00m
+        [96mself[39;49;00m.expunge_all()[90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._transaction [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m:[90m[39;49;00m
+            [94mfor[39;49;00m transaction [95min[39;49;00m [96mself[39;49;00m._transaction._iterate_self_and_parents():[90m[39;49;00m
+>               transaction.close(invalidate)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py[0m:2598: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x000001A214F5BD40>
+invalidate = False
+
+>   [0m[04m[91m?[39;49;00m[04m[91m?[39;49;00m[04m[91m?[39;49;00m[90m[39;49;00m
+
+[1m[31m<string>[0m:2: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+fn = <function SessionTransaction.close at 0x000001A216D18720>
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x000001A214F5BD40>
+arg = (), kw = {'invalidate': False}
+
+    [0m[37m@util[39;49;00m.decorator[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92m_go[39;49;00m(fn: _F, [96mself[39;49;00m: Any, *arg: Any, **kw: Any) -> Any:[90m[39;49;00m
+        current_state = [96mself[39;49;00m._state[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m ([90m[39;49;00m
+            has_prerequisite_states[90m[39;49;00m
+            [95mand[39;49;00m current_state [95mnot[39;49;00m [95min[39;49;00m prerequisite_state_collection[90m[39;49;00m
+        ):[90m[39;49;00m
+            [96mself[39;49;00m._raise_for_prerequisite_state(fn.[91m__name__[39;49;00m, current_state)[90m[39;49;00m
+    [90m[39;49;00m
+        next_state = [96mself[39;49;00m._next_state[90m[39;49;00m
+        existing_fn = [96mself[39;49;00m._current_fn[90m[39;49;00m
+        expect_state = moves_to [94mif[39;49;00m expect_state_change [94melse[39;49;00m current_state[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m ([90m[39;49;00m
+            [90m# destination states are restricted[39;49;00m[90m[39;49;00m
+            next_state [95mis[39;49;00m [95mnot[39;49;00m _StateChangeStates.ANY[90m[39;49;00m
+            [90m# method seeks to change state[39;49;00m[90m[39;49;00m
+            [95mand[39;49;00m expect_state_change[90m[39;49;00m
+            [90m# destination state incorrect[39;49;00m[90m[39;49;00m
+            [95mand[39;49;00m next_state [95mis[39;49;00m [95mnot[39;49;00m expect_state[90m[39;49;00m
+        ):[90m[39;49;00m
+            [94mif[39;49;00m existing_fn [95mand[39;49;00m next_state [95min[39;49;00m ([90m[39;49;00m
+                _StateChangeStates.NO_CHANGE,[90m[39;49;00m
+                _StateChangeStates.CHANGE_IN_PROGRESS,[90m[39;49;00m
+            ):[90m[39;49;00m
+                [94mraise[39;49;00m sa_exc.IllegalStateChangeError([90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33mMethod [39;49;00m[33m'[39;49;00m[33m{[39;49;00mfn.[91m__name__[39;49;00m[33m}[39;49;00m[33m()[39;49;00m[33m'[39;49;00m[33m can[39;49;00m[33m'[39;49;00m[33mt be called here; [39;49;00m[33m"[39;49;00m[90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33mmethod [39;49;00m[33m'[39;49;00m[33m{[39;49;00mexisting_fn.[91m__name__[39;49;00m[33m}[39;49;00m[33m()[39;49;00m[33m'[39;49;00m[33m is already [39;49;00m[33m"[39;49;00m[90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33min progress and this would cause an unexpected [39;49;00m[33m"[39;49;00m[90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33mstate change to [39;49;00m[33m{[39;49;00mmoves_to[33m!r}[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    code=[33m"[39;49;00m[33misce[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                [94mraise[39;49;00m sa_exc.IllegalStateChangeError([90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33mCan[39;49;00m[33m'[39;49;00m[33mt run operation [39;49;00m[33m'[39;49;00m[33m{[39;49;00mfn.[91m__name__[39;49;00m[33m}[39;49;00m[33m()[39;49;00m[33m'[39;49;00m[33m here; [39;49;00m[33m"[39;49;00m[90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33mwill move to state [39;49;00m[33m{[39;49;00mmoves_to[33m!r}[39;49;00m[33m where we are [39;49;00m[33m"[39;49;00m[90m[39;49;00m
+                    [33mf[39;49;00m[33m"[39;49;00m[33mexpecting [39;49;00m[33m{[39;49;00mnext_state[33m!r}[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    code=[33m"[39;49;00m[33misce[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        [96mself[39;49;00m._current_fn = fn[90m[39;49;00m
+        [96mself[39;49;00m._next_state = _StateChangeStates.CHANGE_IN_PROGRESS[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+>           ret_value = fn([96mself[39;49;00m, *arg, **kw)[90m[39;49;00m
+                        ^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py[0m:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.SessionTransaction object at 0x000001A214F5BD40>
+invalidate = False
+
+    [0m[37m@_StateChange[39;49;00m.declare_states([90m[39;49;00m
+        _StateChangeStates.ANY, SessionTransactionState.CLOSED[90m[39;49;00m
+    )[90m[39;49;00m
+    [94mdef[39;49;00m[90m [39;49;00m[92mclose[39;49;00m([96mself[39;49;00m, invalidate: [96mbool[39;49;00m = [94mFalse[39;49;00m) -> [94mNone[39;49;00m:[90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m.nested:[90m[39;49;00m
+            [96mself[39;49;00m.session._nested_transaction = ([90m[39;49;00m
+                [96mself[39;49;00m._previous_nested_transaction[90m[39;49;00m
+            )[90m[39;49;00m
+    [90m[39;49;00m
+        [96mself[39;49;00m.session._transaction = [96mself[39;49;00m._parent[90m[39;49;00m
+    [90m[39;49;00m
+        [94mfor[39;49;00m connection, transaction, should_commit, autoclose [95min[39;49;00m [96mset[39;49;00m([90m[39;49;00m
+            [96mself[39;49;00m._connections.values()[90m[39;49;00m
+        ):[90m[39;49;00m
+            [94mif[39;49;00m invalidate [95mand[39;49;00m [96mself[39;49;00m._parent [95mis[39;49;00m [94mNone[39;49;00m:[90m[39;49;00m
+                connection.invalidate()[90m[39;49;00m
+            [94mif[39;49;00m should_commit [95mand[39;49;00m transaction.is_active:[90m[39;49;00m
+>               transaction.close()[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py[0m:1422: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.NestedTransaction object at 0x000001A21A6C9F70>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mclose[39;49;00m([96mself[39;49;00m) -> [94mNone[39;49;00m:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Close this :class:`.Transaction`.[39;49;00m
+    [33m[39;49;00m
+    [33m    If this transaction is the base transaction in a begin/commit[39;49;00m
+    [33m    nesting, the transaction will rollback().  Otherwise, the[39;49;00m
+    [33m    method returns.[39;49;00m
+    [33m[39;49;00m
+    [33m    This is used to cancel a Transaction without affecting the scope of[39;49;00m
+    [33m    an enclosing transaction.[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+>           [96mself[39;49;00m._do_close()[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:2599: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.NestedTransaction object at 0x000001A21A6C9F70>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_do_close[39;49;00m([96mself[39;49;00m) -> [94mNone[39;49;00m:[90m[39;49;00m
+>       [96mself[39;49;00m._close_impl([94mTrue[39;49;00m, [94mFalse[39;49;00m)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:2859: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.NestedTransaction object at 0x000001A21A6C9F70>
+deactivate_from_connection = True, warn_already_deactive = False
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_close_impl[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m, deactivate_from_connection: [96mbool[39;49;00m, warn_already_deactive: [96mbool[39;49;00m[90m[39;49;00m
+    ) -> [94mNone[39;49;00m:[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            [94mif[39;49;00m ([90m[39;49;00m
+                [96mself[39;49;00m.is_active[90m[39;49;00m
+                [95mand[39;49;00m [96mself[39;49;00m.connection._transaction[90m[39;49;00m
+                [95mand[39;49;00m [96mself[39;49;00m.connection._transaction.is_active[90m[39;49;00m
+            ):[90m[39;49;00m
+>               [96mself[39;49;00m.connection._rollback_to_savepoint_impl([96mself[39;49;00m._savepoint)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:2847: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+name = 'sa_savepoint_2'
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_rollback_to_savepoint_impl[39;49;00m([96mself[39;49;00m, name: [96mstr[39;49;00m) -> [94mNone[39;49;00m:[90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._has_events [95mor[39;49;00m [96mself[39;49;00m.engine._has_events:[90m[39;49;00m
+            [96mself[39;49;00m.dispatch.rollback_savepoint([96mself[39;49;00m, name, [94mNone[39;49;00m)[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._still_open_and_dbapi_connection_is_valid:[90m[39;49;00m
+>           [96mself[39;49;00m.engine.dialect.do_rollback_to_savepoint([96mself[39;49;00m, name)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+connection = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+name = 'sa_savepoint_2'
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mdo_rollback_to_savepoint[39;49;00m([96mself[39;49;00m, connection, name):[90m[39;49;00m
+>       connection.execute(expression.RollbackToSavepointClause(name))[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py[0m:771: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+statement = <sqlalchemy.sql.elements.RollbackToSavepointClause object at 0x000001A2195CEC50>
+parameters = None, execution_options = None
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mexecute[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        statement: Executable,[90m[39;49;00m
+        parameters: Optional[_CoreAnyExecuteParams] = [94mNone[39;49;00m,[90m[39;49;00m
+        *,[90m[39;49;00m
+        execution_options: Optional[CoreExecuteOptionsParameter] = [94mNone[39;49;00m,[90m[39;49;00m
+    ) -> CursorResult[Any]:[90m[39;49;00m
+    [90m    [39;49;00m[33mr[39;49;00m[33m"""Executes a SQL statement construct and returns a[39;49;00m
+    [33m    :class:`_engine.CursorResult`.[39;49;00m
+    [33m[39;49;00m
+    [33m    :param statement: The statement to be executed.  This is always[39;49;00m
+    [33m     an object that is in both the :class:`_expression.ClauseElement` and[39;49;00m
+    [33m     :class:`_expression.Executable` hierarchies, including:[39;49;00m
+    [33m[39;49;00m
+    [33m     * :class:`_expression.Select`[39;49;00m
+    [33m     * :class:`_expression.Insert`, :class:`_expression.Update`,[39;49;00m
+    [33m       :class:`_expression.Delete`[39;49;00m
+    [33m     * :class:`_expression.TextClause` and[39;49;00m
+    [33m       :class:`_expression.TextualSelect`[39;49;00m
+    [33m     * :class:`_schema.DDL` and objects which inherit from[39;49;00m
+    [33m       :class:`_schema.ExecutableDDLElement`[39;49;00m
+    [33m[39;49;00m
+    [33m    :param parameters: parameters which will be bound into the statement.[39;49;00m
+    [33m     This may be either a dictionary of parameter names to values,[39;49;00m
+    [33m     or a mutable sequence (e.g. a list) of dictionaries.  When a[39;49;00m
+    [33m     list of dictionaries is passed, the underlying statement execution[39;49;00m
+    [33m     will make use of the DBAPI ``cursor.executemany()`` method.[39;49;00m
+    [33m     When a single dictionary is passed, the DBAPI ``cursor.execute()``[39;49;00m
+    [33m     method will be used.[39;49;00m
+    [33m[39;49;00m
+    [33m    :param execution_options: optional dictionary of execution options,[39;49;00m
+    [33m     which will be associated with the statement execution.  This[39;49;00m
+    [33m     dictionary can provide a subset of the options that are accepted[39;49;00m
+    [33m     by :meth:`_engine.Connection.execution_options`.[39;49;00m
+    [33m[39;49;00m
+    [33m    :return: a :class:`_engine.Result` object.[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        distilled_parameters = _distill_params_20(parameters)[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            meth = statement._execute_on_connection[90m[39;49;00m
+        [94mexcept[39;49;00m [96mAttributeError[39;49;00m [94mas[39;49;00m err:[90m[39;49;00m
+            [94mraise[39;49;00m exc.ObjectNotExecutableError(statement) [94mfrom[39;49;00m[90m [39;49;00m[04m[96merr[39;49;00m[90m[39;49;00m
+        [94melse[39;49;00m:[90m[39;49;00m
+>           [94mreturn[39;49;00m meth([90m[39;49;00m
+                [96mself[39;49;00m,[90m[39;49;00m
+                distilled_parameters,[90m[39;49;00m
+                execution_options [95mor[39;49;00m NO_OPTIONS,[90m[39;49;00m
+            )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1421: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.sql.elements.RollbackToSavepointClause object at 0x000001A2195CEC50>
+connection = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+distilled_params = (), execution_options = immutabledict({})
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_execute_on_connection[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        connection: Connection,[90m[39;49;00m
+        distilled_params: _CoreMultiExecuteParams,[90m[39;49;00m
+        execution_options: CoreExecuteOptionsParameter,[90m[39;49;00m
+    ) -> Result[Any]:[90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m.supports_execution:[90m[39;49;00m
+            [94mif[39;49;00m TYPE_CHECKING:[90m[39;49;00m
+                [94massert[39;49;00m [96misinstance[39;49;00m([96mself[39;49;00m, Executable)[90m[39;49;00m
+>           [94mreturn[39;49;00m connection._execute_clauseelement([90m[39;49;00m
+                [96mself[39;49;00m, distilled_params, execution_options[90m[39;49;00m
+            )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py[0m:526: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+elem = <sqlalchemy.sql.elements.RollbackToSavepointClause object at 0x000001A2195CEC50>
+distilled_parameters = (), execution_options = immutabledict({})
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_execute_clauseelement[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        elem: Executable,[90m[39;49;00m
+        distilled_parameters: _CoreMultiExecuteParams,[90m[39;49;00m
+        execution_options: CoreExecuteOptionsParameter,[90m[39;49;00m
+    ) -> CursorResult[Any]:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Execute a sql.ClauseElement object."""[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        execution_options = elem._execution_options.merge_with([90m[39;49;00m
+            [96mself[39;49;00m._execution_options, execution_options[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        has_events = [96mself[39;49;00m._has_events [95mor[39;49;00m [96mself[39;49;00m.engine._has_events[90m[39;49;00m
+        [94mif[39;49;00m has_events:[90m[39;49;00m
+            ([90m[39;49;00m
+                elem,[90m[39;49;00m
+                distilled_parameters,[90m[39;49;00m
+                event_multiparams,[90m[39;49;00m
+                event_params,[90m[39;49;00m
+            ) = [96mself[39;49;00m._invoke_before_exec_event([90m[39;49;00m
+                elem, distilled_parameters, execution_options[90m[39;49;00m
+            )[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m distilled_parameters:[90m[39;49;00m
+            [90m# ensure we don't retain a link to the view object for keys()[39;49;00m[90m[39;49;00m
+            [90m# which links to the values, which we don't want to cache[39;49;00m[90m[39;49;00m
+            keys = [96msorted[39;49;00m(distilled_parameters[[94m0[39;49;00m])[90m[39;49;00m
+            for_executemany = [96mlen[39;49;00m(distilled_parameters) > [94m1[39;49;00m[90m[39;49;00m
+        [94melse[39;49;00m:[90m[39;49;00m
+            keys = [][90m[39;49;00m
+            for_executemany = [94mFalse[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        dialect = [96mself[39;49;00m.dialect[90m[39;49;00m
+    [90m[39;49;00m
+        schema_translate_map = execution_options.get([90m[39;49;00m
+            [33m"[39;49;00m[33mschema_translate_map[39;49;00m[33m"[39;49;00m, [94mNone[39;49;00m[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        compiled_cache: Optional[CompiledCacheType] = execution_options.get([90m[39;49;00m
+            [33m"[39;49;00m[33mcompiled_cache[39;49;00m[33m"[39;49;00m, [96mself[39;49;00m.engine._compiled_cache[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        compiled_sql, extracted_params, cache_hit = elem._compile_w_cache([90m[39;49;00m
+            dialect=dialect,[90m[39;49;00m
+            compiled_cache=compiled_cache,[90m[39;49;00m
+            column_keys=keys,[90m[39;49;00m
+            for_executemany=for_executemany,[90m[39;49;00m
+            schema_translate_map=schema_translate_map,[90m[39;49;00m
+            linting=[96mself[39;49;00m.dialect.compiler_linting | compiler.WARN_LINTING,[90m[39;49;00m
+        )[90m[39;49;00m
+>       ret = [96mself[39;49;00m._execute_context([90m[39;49;00m
+            dialect,[90m[39;49;00m
+            dialect.execution_ctx_cls._init_compiled,[90m[39;49;00m
+            compiled_sql,[90m[39;49;00m
+            distilled_parameters,[90m[39;49;00m
+            execution_options,[90m[39;49;00m
+            compiled_sql,[90m[39;49;00m
+            distilled_parameters,[90m[39;49;00m
+            elem,[90m[39;49;00m
+            extracted_params,[90m[39;49;00m
+            cache_hit=cache_hit,[90m[39;49;00m
+        )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1643: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+constructor = <bound method DefaultExecutionContext._init_compiled of <class 'sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext'>>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000001A21A545550>
+parameters = (), execution_options = immutabledict({})
+args = (<sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000001A21A545550>, (), <sqlalchemy.sql.elements.RollbackToSavepointClause object at 0x000001A2195CEC50>, None)
+kw = {'cache_hit': <CacheStats.NO_CACHE_KEY: 3>}
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_execute_context[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        dialect: Dialect,[90m[39;49;00m
+        constructor: Callable[..., ExecutionContext],[90m[39;49;00m
+        statement: Union[[96mstr[39;49;00m, Compiled],[90m[39;49;00m
+        parameters: Optional[_AnyMultiExecuteParams],[90m[39;49;00m
+        execution_options: _ExecuteOptions,[90m[39;49;00m
+        *args: Any,[90m[39;49;00m
+        **kw: Any,[90m[39;49;00m
+    ) -> CursorResult[Any]:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Create an :class:`.ExecutionContext` and execute, returning[39;49;00m
+    [33m    a :class:`_engine.CursorResult`."""[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m execution_options:[90m[39;49;00m
+            yp = execution_options.get([33m"[39;49;00m[33myield_per[39;49;00m[33m"[39;49;00m, [94mNone[39;49;00m)[90m[39;49;00m
+            [94mif[39;49;00m yp:[90m[39;49;00m
+                execution_options = execution_options.union([90m[39;49;00m
+                    {[33m"[39;49;00m[33mstream_results[39;49;00m[33m"[39;49;00m: [94mTrue[39;49;00m, [33m"[39;49;00m[33mmax_row_buffer[39;49;00m[33m"[39;49;00m: yp}[90m[39;49;00m
+                )[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            conn = [96mself[39;49;00m._dbapi_connection[90m[39;49;00m
+            [94mif[39;49;00m conn [95mis[39;49;00m [94mNone[39;49;00m:[90m[39;49;00m
+                conn = [96mself[39;49;00m._revalidate_connection()[90m[39;49;00m
+    [90m[39;49;00m
+            context = constructor([90m[39;49;00m
+                dialect, [96mself[39;49;00m, conn, execution_options, *args, **kw[90m[39;49;00m
+            )[90m[39;49;00m
+        [94mexcept[39;49;00m (exc.PendingRollbackError, exc.ResourceClosedError):[90m[39;49;00m
+            [94mraise[39;49;00m[90m[39;49;00m
+        [94mexcept[39;49;00m [96mBaseException[39;49;00m [94mas[39;49;00m e:[90m[39;49;00m
+            [96mself[39;49;00m._handle_dbapi_exception([90m[39;49;00m
+                e, [96mstr[39;49;00m(statement), parameters, [94mNone[39;49;00m, [94mNone[39;49;00m[90m[39;49;00m
+            )[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m ([90m[39;49;00m
+            [96mself[39;49;00m._transaction[90m[39;49;00m
+            [95mand[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m._transaction.is_active[90m[39;49;00m
+            [95mor[39;49;00m ([90m[39;49;00m
+                [96mself[39;49;00m._nested_transaction[90m[39;49;00m
+                [95mand[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m._nested_transaction.is_active[90m[39;49;00m
+            )[90m[39;49;00m
+        ):[90m[39;49;00m
+            [96mself[39;49;00m._invalid_transaction()[90m[39;49;00m
+    [90m[39;49;00m
+        [94melif[39;49;00m [96mself[39;49;00m._trans_context_manager:[90m[39;49;00m
+            TransactionalContext._trans_ctx_check([96mself[39;49;00m)[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._transaction [95mis[39;49;00m [94mNone[39;49;00m:[90m[39;49;00m
+            [96mself[39;49;00m._autobegin()[90m[39;49;00m
+    [90m[39;49;00m
+        context.pre_exec()[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m context.execute_style [95mis[39;49;00m ExecuteStyle.INSERTMANYVALUES:[90m[39;49;00m
+            [94mreturn[39;49;00m [96mself[39;49;00m._exec_insertmany_context(dialect, context)[90m[39;49;00m
+        [94melse[39;49;00m:[90m[39;49;00m
+>           [94mreturn[39;49;00m [96mself[39;49;00m._exec_single_context([90m[39;49;00m
+                dialect, context, statement, parameters[90m[39;49;00m
+            )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1848: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000001A21A6A8BB0>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000001A21A545550>
+parameters = [()]
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_exec_single_context[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        dialect: Dialect,[90m[39;49;00m
+        context: ExecutionContext,[90m[39;49;00m
+        statement: Union[[96mstr[39;49;00m, Compiled],[90m[39;49;00m
+        parameters: Optional[_AnyMultiExecuteParams],[90m[39;49;00m
+    ) -> CursorResult[Any]:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""continue the _execute_context() method for a single DBAPI[39;49;00m
+    [33m    cursor.execute() or cursor.executemany() call.[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [94mif[39;49;00m dialect.bind_typing [95mis[39;49;00m BindTyping.SETINPUTSIZES:[90m[39;49;00m
+            generic_setinputsizes = context._prepare_set_input_sizes()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m generic_setinputsizes:[90m[39;49;00m
+                [94mtry[39;49;00m:[90m[39;49;00m
+                    dialect.do_set_input_sizes([90m[39;49;00m
+                        context.cursor, generic_setinputsizes, context[90m[39;49;00m
+                    )[90m[39;49;00m
+                [94mexcept[39;49;00m [96mBaseException[39;49;00m [94mas[39;49;00m e:[90m[39;49;00m
+                    [96mself[39;49;00m._handle_dbapi_exception([90m[39;49;00m
+                        e, [96mstr[39;49;00m(statement), parameters, [94mNone[39;49;00m, context[90m[39;49;00m
+                    )[90m[39;49;00m
+    [90m[39;49;00m
+        cursor, str_statement, parameters = ([90m[39;49;00m
+            context.cursor,[90m[39;49;00m
+            context.statement,[90m[39;49;00m
+            context.parameters,[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        effective_parameters: Optional[_AnyExecuteParams][90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [95mnot[39;49;00m context.executemany:[90m[39;49;00m
+            effective_parameters = parameters[[94m0[39;49;00m][90m[39;49;00m
+        [94melse[39;49;00m:[90m[39;49;00m
+            effective_parameters = parameters[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._has_events [95mor[39;49;00m [96mself[39;49;00m.engine._has_events:[90m[39;49;00m
+            [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dispatch.before_cursor_execute:[90m[39;49;00m
+                str_statement, effective_parameters = fn([90m[39;49;00m
+                    [96mself[39;49;00m,[90m[39;49;00m
+                    cursor,[90m[39;49;00m
+                    str_statement,[90m[39;49;00m
+                    effective_parameters,[90m[39;49;00m
+                    context,[90m[39;49;00m
+                    context.executemany,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._echo:[90m[39;49;00m
+            [96mself[39;49;00m._log_info(str_statement)[90m[39;49;00m
+    [90m[39;49;00m
+            stats = context._get_cache_stats()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.engine.hide_parameters:[90m[39;49;00m
+                [96mself[39;49;00m._log_info([90m[39;49;00m
+                    [33m"[39;49;00m[33m[[39;49;00m[33m%s[39;49;00m[33m] [39;49;00m[33m%r[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    stats,[90m[39;49;00m
+                    sql_util._repr_params([90m[39;49;00m
+                        effective_parameters,[90m[39;49;00m
+                        batches=[94m10[39;49;00m,[90m[39;49;00m
+                        ismulti=context.executemany,[90m[39;49;00m
+                    ),[90m[39;49;00m
+                )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                [96mself[39;49;00m._log_info([90m[39;49;00m
+                    [33m"[39;49;00m[33m[[39;49;00m[33m%s[39;49;00m[33m] [SQL parameters hidden due to hide_parameters=True][39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    stats,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        evt_handled: [96mbool[39;49;00m = [94mFalse[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            [94mif[39;49;00m context.execute_style [95mis[39;49;00m ExecuteStyle.EXECUTEMANY:[90m[39;49;00m
+                effective_parameters = cast([90m[39;49;00m
+                    [33m"[39;49;00m[33m_CoreMultiExecuteParams[39;49;00m[33m"[39;49;00m, effective_parameters[90m[39;49;00m
+                )[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_executemany:[90m[39;49;00m
+                        [94mif[39;49;00m fn([90m[39;49;00m
+                            cursor,[90m[39;49;00m
+                            str_statement,[90m[39;49;00m
+                            effective_parameters,[90m[39;49;00m
+                            context,[90m[39;49;00m
+                        ):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_executemany([90m[39;49;00m
+                        cursor,[90m[39;49;00m
+                        str_statement,[90m[39;49;00m
+                        effective_parameters,[90m[39;49;00m
+                        context,[90m[39;49;00m
+                    )[90m[39;49;00m
+            [94melif[39;49;00m [95mnot[39;49;00m effective_parameters [95mand[39;49;00m context.no_parameters:[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_execute_no_params:[90m[39;49;00m
+                        [94mif[39;49;00m fn(cursor, str_statement, context):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_execute_no_params([90m[39;49;00m
+                        cursor, str_statement, context[90m[39;49;00m
+                    )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                effective_parameters = cast([90m[39;49;00m
+                    [33m"[39;49;00m[33m_CoreSingleExecuteParams[39;49;00m[33m"[39;49;00m, effective_parameters[90m[39;49;00m
+                )[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_execute:[90m[39;49;00m
+                        [94mif[39;49;00m fn([90m[39;49;00m
+                            cursor,[90m[39;49;00m
+                            str_statement,[90m[39;49;00m
+                            effective_parameters,[90m[39;49;00m
+                            context,[90m[39;49;00m
+                        ):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_execute([90m[39;49;00m
+                        cursor, str_statement, effective_parameters, context[90m[39;49;00m
+                    )[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m [96mself[39;49;00m._has_events [95mor[39;49;00m [96mself[39;49;00m.engine._has_events:[90m[39;49;00m
+                [96mself[39;49;00m.dispatch.after_cursor_execute([90m[39;49;00m
+                    [96mself[39;49;00m,[90m[39;49;00m
+                    cursor,[90m[39;49;00m
+                    str_statement,[90m[39;49;00m
+                    effective_parameters,[90m[39;49;00m
+                    context,[90m[39;49;00m
+                    context.executemany,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+            context.post_exec()[90m[39;49;00m
+    [90m[39;49;00m
+            result = context._setup_result_proxy()[90m[39;49;00m
+    [90m[39;49;00m
+        [94mexcept[39;49;00m [96mBaseException[39;49;00m [94mas[39;49;00m e:[90m[39;49;00m
+>           [96mself[39;49;00m._handle_dbapi_exception([90m[39;49;00m
+                e, str_statement, effective_parameters, cursor, context[90m[39;49;00m
+            )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1988: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+e = OperationalError('no such savepoint: sa_savepoint_2')
+statement = 'ROLLBACK TO SAVEPOINT sa_savepoint_2', parameters = ()
+cursor = <sqlite3.Cursor object at 0x000001A21A736AC0>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000001A21A6A8BB0>
+is_sub_exec = False
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_handle_dbapi_exception[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        e: [96mBaseException[39;49;00m,[90m[39;49;00m
+        statement: Optional[[96mstr[39;49;00m],[90m[39;49;00m
+        parameters: Optional[_AnyExecuteParams],[90m[39;49;00m
+        cursor: Optional[DBAPICursor],[90m[39;49;00m
+        context: Optional[ExecutionContext],[90m[39;49;00m
+        is_sub_exec: [96mbool[39;49;00m = [94mFalse[39;49;00m,[90m[39;49;00m
+    ) -> NoReturn:[90m[39;49;00m
+        exc_info = sys.exc_info()[90m[39;49;00m
+    [90m[39;49;00m
+        is_exit_exception = util.is_exit_exception(e)[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m._is_disconnect:[90m[39;49;00m
+            [96mself[39;49;00m._is_disconnect = ([90m[39;49;00m
+                [96misinstance[39;49;00m(e, [96mself[39;49;00m.dialect.loaded_dbapi.Error)[90m[39;49;00m
+                [95mand[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.closed[90m[39;49;00m
+                [95mand[39;49;00m [96mself[39;49;00m.dialect.is_disconnect([90m[39;49;00m
+                    e,[90m[39;49;00m
+                    [96mself[39;49;00m._dbapi_connection [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.invalidated [94melse[39;49;00m [94mNone[39;49;00m,[90m[39;49;00m
+                    cursor,[90m[39;49;00m
+                )[90m[39;49;00m
+            ) [95mor[39;49;00m (is_exit_exception [95mand[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.closed)[90m[39;49;00m
+    [90m[39;49;00m
+        invalidate_pool_on_disconnect = [95mnot[39;49;00m is_exit_exception[90m[39;49;00m
+    [90m[39;49;00m
+        ismulti: [96mbool[39;49;00m = ([90m[39;49;00m
+            [95mnot[39;49;00m is_sub_exec [95mand[39;49;00m context.executemany[90m[39;49;00m
+            [94mif[39;49;00m context [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m[90m[39;49;00m
+            [94melse[39;49;00m [94mFalse[39;49;00m[90m[39;49;00m
+        )[90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._reentrant_error:[90m[39;49;00m
+            [94mraise[39;49;00m exc.DBAPIError.instance([90m[39;49;00m
+                statement,[90m[39;49;00m
+                parameters,[90m[39;49;00m
+                e,[90m[39;49;00m
+                [96mself[39;49;00m.dialect.loaded_dbapi.Error,[90m[39;49;00m
+                hide_parameters=[96mself[39;49;00m.engine.hide_parameters,[90m[39;49;00m
+                dialect=[96mself[39;49;00m.dialect,[90m[39;49;00m
+                ismulti=ismulti,[90m[39;49;00m
+            ).with_traceback(exc_info[[94m2[39;49;00m]) [94mfrom[39;49;00m[90m [39;49;00m[04m[96me[39;49;00m[90m[39;49;00m
+        [96mself[39;49;00m._reentrant_error = [94mTrue[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            [90m# non-DBAPI error - if we already got a context,[39;49;00m[90m[39;49;00m
+            [90m# or there's no string statement, don't wrap it[39;49;00m[90m[39;49;00m
+            should_wrap = [96misinstance[39;49;00m(e, [96mself[39;49;00m.dialect.loaded_dbapi.Error) [95mor[39;49;00m ([90m[39;49;00m
+                statement [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m[90m[39;49;00m
+                [95mand[39;49;00m context [95mis[39;49;00m [94mNone[39;49;00m[90m[39;49;00m
+                [95mand[39;49;00m [95mnot[39;49;00m is_exit_exception[90m[39;49;00m
+            )[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m should_wrap:[90m[39;49;00m
+                sqlalchemy_exception = exc.DBAPIError.instance([90m[39;49;00m
+                    statement,[90m[39;49;00m
+                    parameters,[90m[39;49;00m
+                    cast([96mException[39;49;00m, e),[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.loaded_dbapi.Error,[90m[39;49;00m
+                    hide_parameters=[96mself[39;49;00m.engine.hide_parameters,[90m[39;49;00m
+                    connection_invalidated=[96mself[39;49;00m._is_disconnect,[90m[39;49;00m
+                    dialect=[96mself[39;49;00m.dialect,[90m[39;49;00m
+                    ismulti=ismulti,[90m[39;49;00m
+                )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                sqlalchemy_exception = [94mNone[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+            newraise = [94mNone[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m ([96mself[39;49;00m.dialect._has_events) [95mand[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m._execution_options.get([90m[39;49;00m
+                [33m"[39;49;00m[33mskip_user_error_events[39;49;00m[33m"[39;49;00m, [94mFalse[39;49;00m[90m[39;49;00m
+            ):[90m[39;49;00m
+                ctx = ExceptionContextImpl([90m[39;49;00m
+                    e,[90m[39;49;00m
+                    sqlalchemy_exception,[90m[39;49;00m
+                    [96mself[39;49;00m.engine,[90m[39;49;00m
+                    [96mself[39;49;00m.dialect,[90m[39;49;00m
+                    [96mself[39;49;00m,[90m[39;49;00m
+                    cursor,[90m[39;49;00m
+                    statement,[90m[39;49;00m
+                    parameters,[90m[39;49;00m
+                    context,[90m[39;49;00m
+                    [96mself[39;49;00m._is_disconnect,[90m[39;49;00m
+                    invalidate_pool_on_disconnect,[90m[39;49;00m
+                    [94mFalse[39;49;00m,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+                [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.handle_error:[90m[39;49;00m
+                    [94mtry[39;49;00m:[90m[39;49;00m
+                        [90m# handler returns an exception;[39;49;00m[90m[39;49;00m
+                        [90m# call next handler in a chain[39;49;00m[90m[39;49;00m
+                        per_fn = fn(ctx)[90m[39;49;00m
+                        [94mif[39;49;00m per_fn [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m:[90m[39;49;00m
+                            ctx.chained_exception = newraise = per_fn[90m[39;49;00m
+                    [94mexcept[39;49;00m [96mException[39;49;00m [94mas[39;49;00m _raised:[90m[39;49;00m
+                        [90m# handler raises an exception - stop processing[39;49;00m[90m[39;49;00m
+                        newraise = _raised[90m[39;49;00m
+                        [94mbreak[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m._is_disconnect != ctx.is_disconnect:[90m[39;49;00m
+                    [96mself[39;49;00m._is_disconnect = ctx.is_disconnect[90m[39;49;00m
+                    [94mif[39;49;00m sqlalchemy_exception:[90m[39;49;00m
+                        sqlalchemy_exception.connection_invalidated = ([90m[39;49;00m
+                            ctx.is_disconnect[90m[39;49;00m
+                        )[90m[39;49;00m
+    [90m[39;49;00m
+                [90m# set up potentially user-defined value for[39;49;00m[90m[39;49;00m
+                [90m# invalidate pool.[39;49;00m[90m[39;49;00m
+                invalidate_pool_on_disconnect = ([90m[39;49;00m
+                    ctx.invalidate_pool_on_disconnect[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m should_wrap [95mand[39;49;00m context:[90m[39;49;00m
+                context.handle_dbapi_exception(e)[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m._is_disconnect:[90m[39;49;00m
+                [94mif[39;49;00m cursor:[90m[39;49;00m
+                    [96mself[39;49;00m._safe_close_cursor(cursor)[90m[39;49;00m
+                [90m# "autorollback" was mostly relevant in 1.x series.[39;49;00m[90m[39;49;00m
+                [90m# It's very unlikely to reach here, as the connection[39;49;00m[90m[39;49;00m
+                [90m# does autobegin so when we are here, we are usually[39;49;00m[90m[39;49;00m
+                [90m# in an explicit / semi-explicit transaction.[39;49;00m[90m[39;49;00m
+                [90m# however we have a test which manufactures this[39;49;00m[90m[39;49;00m
+                [90m# scenario in any case using an event handler.[39;49;00m[90m[39;49;00m
+                [90m# test/engine/test_execute.py-> test_actual_autorollback[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.in_transaction():[90m[39;49;00m
+                    [96mself[39;49;00m._rollback_impl()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m newraise:[90m[39;49;00m
+                [94mraise[39;49;00m newraise.with_traceback(exc_info[[94m2[39;49;00m]) [94mfrom[39;49;00m[90m [39;49;00m[04m[96me[39;49;00m[90m[39;49;00m
+            [94melif[39;49;00m should_wrap:[90m[39;49;00m
+                [94massert[39;49;00m sqlalchemy_exception [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m[90m[39;49;00m
+>               [94mraise[39;49;00m sqlalchemy_exception.with_traceback(exc_info[[94m2[39;49;00m]) [94mfrom[39;49;00m[90m [39;49;00m[04m[96me[39;49;00m[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:2365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.engine.base.Connection object at 0x000001A21936C410>
+dialect = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000001A21A6A8BB0>
+statement = <sqlalchemy.dialects.sqlite.base.SQLiteCompiler object at 0x000001A21A545550>
+parameters = [()]
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_exec_single_context[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        dialect: Dialect,[90m[39;49;00m
+        context: ExecutionContext,[90m[39;49;00m
+        statement: Union[[96mstr[39;49;00m, Compiled],[90m[39;49;00m
+        parameters: Optional[_AnyMultiExecuteParams],[90m[39;49;00m
+    ) -> CursorResult[Any]:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""continue the _execute_context() method for a single DBAPI[39;49;00m
+    [33m    cursor.execute() or cursor.executemany() call.[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [94mif[39;49;00m dialect.bind_typing [95mis[39;49;00m BindTyping.SETINPUTSIZES:[90m[39;49;00m
+            generic_setinputsizes = context._prepare_set_input_sizes()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m generic_setinputsizes:[90m[39;49;00m
+                [94mtry[39;49;00m:[90m[39;49;00m
+                    dialect.do_set_input_sizes([90m[39;49;00m
+                        context.cursor, generic_setinputsizes, context[90m[39;49;00m
+                    )[90m[39;49;00m
+                [94mexcept[39;49;00m [96mBaseException[39;49;00m [94mas[39;49;00m e:[90m[39;49;00m
+                    [96mself[39;49;00m._handle_dbapi_exception([90m[39;49;00m
+                        e, [96mstr[39;49;00m(statement), parameters, [94mNone[39;49;00m, context[90m[39;49;00m
+                    )[90m[39;49;00m
+    [90m[39;49;00m
+        cursor, str_statement, parameters = ([90m[39;49;00m
+            context.cursor,[90m[39;49;00m
+            context.statement,[90m[39;49;00m
+            context.parameters,[90m[39;49;00m
+        )[90m[39;49;00m
+    [90m[39;49;00m
+        effective_parameters: Optional[_AnyExecuteParams][90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [95mnot[39;49;00m context.executemany:[90m[39;49;00m
+            effective_parameters = parameters[[94m0[39;49;00m][90m[39;49;00m
+        [94melse[39;49;00m:[90m[39;49;00m
+            effective_parameters = parameters[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._has_events [95mor[39;49;00m [96mself[39;49;00m.engine._has_events:[90m[39;49;00m
+            [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dispatch.before_cursor_execute:[90m[39;49;00m
+                str_statement, effective_parameters = fn([90m[39;49;00m
+                    [96mself[39;49;00m,[90m[39;49;00m
+                    cursor,[90m[39;49;00m
+                    str_statement,[90m[39;49;00m
+                    effective_parameters,[90m[39;49;00m
+                    context,[90m[39;49;00m
+                    context.executemany,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        [94mif[39;49;00m [96mself[39;49;00m._echo:[90m[39;49;00m
+            [96mself[39;49;00m._log_info(str_statement)[90m[39;49;00m
+    [90m[39;49;00m
+            stats = context._get_cache_stats()[90m[39;49;00m
+    [90m[39;49;00m
+            [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.engine.hide_parameters:[90m[39;49;00m
+                [96mself[39;49;00m._log_info([90m[39;49;00m
+                    [33m"[39;49;00m[33m[[39;49;00m[33m%s[39;49;00m[33m] [39;49;00m[33m%r[39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    stats,[90m[39;49;00m
+                    sql_util._repr_params([90m[39;49;00m
+                        effective_parameters,[90m[39;49;00m
+                        batches=[94m10[39;49;00m,[90m[39;49;00m
+                        ismulti=context.executemany,[90m[39;49;00m
+                    ),[90m[39;49;00m
+                )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                [96mself[39;49;00m._log_info([90m[39;49;00m
+                    [33m"[39;49;00m[33m[[39;49;00m[33m%s[39;49;00m[33m] [SQL parameters hidden due to hide_parameters=True][39;49;00m[33m"[39;49;00m,[90m[39;49;00m
+                    stats,[90m[39;49;00m
+                )[90m[39;49;00m
+    [90m[39;49;00m
+        evt_handled: [96mbool[39;49;00m = [94mFalse[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            [94mif[39;49;00m context.execute_style [95mis[39;49;00m ExecuteStyle.EXECUTEMANY:[90m[39;49;00m
+                effective_parameters = cast([90m[39;49;00m
+                    [33m"[39;49;00m[33m_CoreMultiExecuteParams[39;49;00m[33m"[39;49;00m, effective_parameters[90m[39;49;00m
+                )[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_executemany:[90m[39;49;00m
+                        [94mif[39;49;00m fn([90m[39;49;00m
+                            cursor,[90m[39;49;00m
+                            str_statement,[90m[39;49;00m
+                            effective_parameters,[90m[39;49;00m
+                            context,[90m[39;49;00m
+                        ):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_executemany([90m[39;49;00m
+                        cursor,[90m[39;49;00m
+                        str_statement,[90m[39;49;00m
+                        effective_parameters,[90m[39;49;00m
+                        context,[90m[39;49;00m
+                    )[90m[39;49;00m
+            [94melif[39;49;00m [95mnot[39;49;00m effective_parameters [95mand[39;49;00m context.no_parameters:[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_execute_no_params:[90m[39;49;00m
+                        [94mif[39;49;00m fn(cursor, str_statement, context):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+                    [96mself[39;49;00m.dialect.do_execute_no_params([90m[39;49;00m
+                        cursor, str_statement, context[90m[39;49;00m
+                    )[90m[39;49;00m
+            [94melse[39;49;00m:[90m[39;49;00m
+                effective_parameters = cast([90m[39;49;00m
+                    [33m"[39;49;00m[33m_CoreSingleExecuteParams[39;49;00m[33m"[39;49;00m, effective_parameters[90m[39;49;00m
+                )[90m[39;49;00m
+                [94mif[39;49;00m [96mself[39;49;00m.dialect._has_events:[90m[39;49;00m
+                    [94mfor[39;49;00m fn [95min[39;49;00m [96mself[39;49;00m.dialect.dispatch.do_execute:[90m[39;49;00m
+                        [94mif[39;49;00m fn([90m[39;49;00m
+                            cursor,[90m[39;49;00m
+                            str_statement,[90m[39;49;00m
+                            effective_parameters,[90m[39;49;00m
+                            context,[90m[39;49;00m
+                        ):[90m[39;49;00m
+                            evt_handled = [94mTrue[39;49;00m[90m[39;49;00m
+                            [94mbreak[39;49;00m[90m[39;49;00m
+                [94mif[39;49;00m [95mnot[39;49;00m evt_handled:[90m[39;49;00m
+>                   [96mself[39;49;00m.dialect.do_execute([90m[39;49;00m
+                        cursor, str_statement, effective_parameters, context[90m[39;49;00m
+                    )[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py[0m:1969: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.dialects.sqlite.pysqlite.SQLiteDialect_pysqlite object at 0x000001A21A12AE90>
+cursor = <sqlite3.Cursor object at 0x000001A21A736AC0>
+statement = 'ROLLBACK TO SAVEPOINT sa_savepoint_2', parameters = ()
+context = <sqlalchemy.dialects.sqlite.base.SQLiteExecutionContext object at 0x000001A21A6A8BB0>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mdo_execute[39;49;00m([96mself[39;49;00m, cursor, statement, parameters, context=[94mNone[39;49;00m):[90m[39;49;00m
+>       cursor.execute(statement, parameters)[90m[39;49;00m
+[1m[31mE       sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such savepoint: sa_savepoint_2[0m
+[1m[31mE       [SQL: ROLLBACK TO SAVEPOINT sa_savepoint_2][0m
+[1m[31mE       (Background on this error at: https://sqlalche.me/e/20/e3q8)[0m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py[0m:952: OperationalError
+[33m============================== warnings summary ===============================[0m
+..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_csv_import.py::TestCSVImportValidation::test_rejects_non_csv_extension
+tests/test_csv_import.py::TestCSVImportValidation::test_rejects_empty_csv
+tests/test_csv_import.py::TestCSVImportValidation::test_rejects_csv_exceeding_row_limit
+  C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\anyio\_backends\_asyncio.py:1029: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    result = context.run(func, *args)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[36m[1m=========================== short test summary info ===========================[0m
+[31mERROR[0m tests/test_email_drafts_api.py::[1mTestGetDraft::test_404_on_wrong_owner[0m - sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such savepoint: sa_savepoint_2
+[SQL: ROLLBACK TO SAVEPOINT sa_savepoint_2]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+[31m!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!![0m
+[31m================== [32m121 passed[0m, [33m4 warnings[0m, [31m[1m1 error[0m[31m in 9.34s[0m[31m ===================[0m

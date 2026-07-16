@@ -1,0 +1,52 @@
+﻿[1m============================= test session starts =============================[0m
+platform win32 -- Python 3.14.6, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend
+configfile: pytest.ini
+plugins: anyio-4.14.1, langsmith-0.9.7, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+[1mcollecting ... [0mcollected 1 item
+
+tests/test_email_drafts_api.py::TestApproveDraft::test_rollback_on_provider_failure [31mFAILED[0m[31m [100%][0m
+
+================================== FAILURES ===================================
+[31m[1m_____________ TestApproveDraft.test_rollback_on_provider_failure ______________[0m
+
+self = <tests.test_email_drafts_api.TestApproveDraft object at 0x0000018F25D275C0>
+client = (<starlette.testclient.TestClient object at 0x0000018F27A7ABA0>, <sqlalchemy.orm.session.Session object at 0x0000018F25DA1BE0>, <User id=3383d64c-de4a-416e-8324-7962d9da53bc email='owner_66a1b5@test.com'>)
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_rollback_on_provider_failure[39;49;00m([96mself[39;49;00m, client):[90m[39;49;00m
+    [90m    [39;49;00m[33m"""If EmailService raises, the draft must NOT be marked sent."""[39;49;00m[90m[39;49;00m
+        c, db, user = client[90m[39;49;00m
+        lead  = _seed_lead(db, user)[90m[39;49;00m
+        draft = _seed_draft(db, lead, user)[90m[39;49;00m
+        draft_id = draft.id  [90m# capture before any session state changes[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [94mwith[39;49;00m [96mself[39;49;00m._patch_email_service(raises=[96mRuntimeError[39;49;00m([33m"[39;49;00m[33mSMTP down[39;49;00m[33m"[39;49;00m)):[90m[39;49;00m
+            resp = c.put([33mf[39;49;00m[33m"[39;49;00m[33m/api/email-drafts/[39;49;00m[33m{[39;49;00mdraft_id[33m}[39;49;00m[33m/approve[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+    [90m[39;49;00m
+        [94massert[39;49;00m resp.status_code == [94m502[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [90m# The request handler rolled back ù the session no longer tracks the old[39;49;00m[90m[39;49;00m
+        [90m# draft instance.  Re-fetch directly by ID to check persisted state.[39;49;00m[90m[39;49;00m
+        db.expire_all()[90m[39;49;00m
+        refreshed = db.get(EmailDraft, draft_id)[90m[39;49;00m
+>       [94massert[39;49;00m refreshed [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m[90m[39;49;00m
+[1m[31mE       assert None is not None[0m
+
+[1m[31mtests\test_email_drafts_api.py[0m:471: AssertionError
+------------------------------ Captured log call ------------------------------
+[1m[31mERROR   [0m app.api.email_drafts:email_drafts.py:197 send_email failed for draft 90307193-f7dd-44a5-919a-45037e353d04: SMTP down
+[33m============================== warnings summary ===============================[0m
+..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_email_drafts_api.py::TestApproveDraft::test_rollback_on_provider_failure
+  C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend\tests\test_email_drafts_api.py:62: SAWarning: transaction already deassociated from connection
+    tx.rollback()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[36m[1m=========================== short test summary info ===========================[0m
+[31mFAILED[0m tests/test_email_drafts_api.py::[1mTestApproveDraft::test_rollback_on_provider_failure[0m - assert None is not None
+[31m======================== [31m[1m1 failed[0m, [33m2 warnings[0m[31m in 1.31s[0m[31m ========================[0m

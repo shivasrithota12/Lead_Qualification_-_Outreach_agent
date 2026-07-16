@@ -1,0 +1,2 @@
+# This directory stores Alembic migration version scripts.
+# Run `alembic revision --autogenerate -m "your message"` to generate a new migration.

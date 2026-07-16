@@ -1,0 +1,170 @@
+﻿[1m============================= test session starts =============================[0m
+[1mcollecting ... [0mcollected 2 items
+
+tests/test_email_drafts_api.py::TestApproveDraft::test_rollback_on_provider_failure [31mFAILED[0m[31m [ 50%][0m
+tests/test_routing_agent.py::TestTransactionRollback::test_lead_status_unchanged_after_rollback [31mFAILED[0m[31m [100%][0m
+
+================================== FAILURES ===================================
+[31m[1m_____________ TestApproveDraft.test_rollback_on_provider_failure ______________[0m
+
+self = <tests.test_email_drafts_api.TestApproveDraft object at 0x000001AEB2C575C0>
+client = (<starlette.testclient.TestClient object at 0x000001AEB4857620>, <sqlalchemy.orm.session.Session object at 0x000001AEB46FBE00>, <User id=7ed526a6-dd54-454b-b02a-87ebaa9d5b34 email='owner_2ed874@test.com'>)
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mtest_rollback_on_provider_failure[39;49;00m([96mself[39;49;00m, client):[90m[39;49;00m
+    [90m    [39;49;00m[33m"""If EmailService raises, the draft must NOT be marked sent."""[39;49;00m[90m[39;49;00m
+        c, db, user = client[90m[39;49;00m
+        lead  = _seed_lead(db, user)[90m[39;49;00m
+        draft = _seed_draft(db, lead, user)[90m[39;49;00m
+        draft_id = draft.id  [90m# capture before any session state changes[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [94mwith[39;49;00m [96mself[39;49;00m._patch_email_service(raises=[96mRuntimeError[39;49;00m([33m"[39;49;00m[33mSMTP down[39;49;00m[33m"[39;49;00m)):[90m[39;49;00m
+            resp = c.put([33mf[39;49;00m[33m"[39;49;00m[33m/api/email-drafts/[39;49;00m[33m{[39;49;00mdraft_id[33m}[39;49;00m[33m/approve[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+    [90m[39;49;00m
+        [94massert[39;49;00m resp.status_code == [94m502[39;49;00m[90m[39;49;00m
+    [90m[39;49;00m
+        [90m# The request handler rolled back ù the session no longer tracks the old[39;49;00m[90m[39;49;00m
+        [90m# draft instance.  Re-fetch directly by ID to check persisted state.[39;49;00m[90m[39;49;00m
+        db.expire_all()[90m[39;49;00m
+        refreshed = db.get(EmailDraft, draft_id)[90m[39;49;00m
+>       [94massert[39;49;00m refreshed [95mis[39;49;00m [95mnot[39;49;00m [94mNone[39;49;00m[90m[39;49;00m
+[1m[31mE       assert None is not None[0m
+
+[1m[31mtests\test_email_drafts_api.py[0m:471: AssertionError
+------------------------------ Captured log call ------------------------------
+[31m[1mERROR   [0m app.api.email_drafts:email_drafts.py:197 send_email failed for draft d59cca6e-8c1a-4baa-b2aa-4baab18124cd: SMTP down
+[31m[1m______ TestTransactionRollback.test_lead_status_unchanged_after_rollback ______[0m
+
+self = <tests.test_routing_agent.TestTransactionRollback object at 0x000001AEB45CCFC0>
+db = <sqlalchemy.orm.session.Session object at 0x000001AEB4A99F90>
+
+    [0m[94masync[39;49;00m [94mdef[39;49;00m[90m [39;49;00m[92mtest_lead_status_unchanged_after_rollback[39;49;00m([96mself[39;49;00m, db: Session):[90m[39;49;00m
+    [90m    [39;49;00m[33m"""If routing fails, lead.status must remain at its original value."""[39;49;00m[90m[39;49;00m
+        user = _make_user(db)[90m[39;49;00m
+        lead = _make_lead(db, user, status=[33m"[39;49;00m[33mnew[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+    [90m[39;49;00m
+        failing_oa = AsyncMock()[90m[39;49;00m
+        failing_oa.generate_outreach = AsyncMock(side_effect=[96mRuntimeError[39;49;00m([33m"[39;49;00m[33mfail[39;49;00m[33m"[39;49;00m))[90m[39;49;00m
+        agent = RoutingAgent(db=db, outreach_agent=failing_oa)[90m[39;49;00m
+    [90m[39;49;00m
+        [94mwith[39;49;00m pytest.raises([96mRuntimeError[39;49;00m):[90m[39;49;00m
+            [94mawait[39;49;00m agent.route(lead, _hot_result())[90m[39;49;00m
+    [90m[39;49;00m
+        [90m# The session was rolled back by the agent; the in-memory object[39;49;00m[90m[39;49;00m
+        [90m# may still reflect the mutated value ù but the DB row is clean.[39;49;00m[90m[39;49;00m
+>       db.expire(lead)[90m[39;49;00m
+
+[1m[31mtests\test_routing_agent.py[0m:559: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.Session object at 0x000001AEB4A99F90>
+instance = <Lead id=59810c10-0d0c-4122-8e4e-e83f66222fbc name='Acme Contact' status='qualified' score=90.0>
+attribute_names = None
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92mexpire[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m, instance: [96mobject[39;49;00m, attribute_names: Optional[Iterable[[96mstr[39;49;00m]] = [94mNone[39;49;00m[90m[39;49;00m
+    ) -> [94mNone[39;49;00m:[90m[39;49;00m
+    [90m    [39;49;00m[33m"""Expire the attributes on an instance.[39;49;00m
+    [33m[39;49;00m
+    [33m    Marks the attributes of an instance as out of date. When an expired[39;49;00m
+    [33m    attribute is next accessed, a query will be issued to the[39;49;00m
+    [33m    :class:`.Session` object's current transactional context in order to[39;49;00m
+    [33m    load all expired attributes for the given instance.   Note that[39;49;00m
+    [33m    a highly isolated transaction will return the same values as were[39;49;00m
+    [33m    previously read in that same transaction, regardless of changes[39;49;00m
+    [33m    in database state outside of that transaction.[39;49;00m
+    [33m[39;49;00m
+    [33m    To expire all objects in the :class:`.Session` simultaneously,[39;49;00m
+    [33m    use :meth:`Session.expire_all`.[39;49;00m
+    [33m[39;49;00m
+    [33m    The :class:`.Session` object's default behavior is to[39;49;00m
+    [33m    expire all state whenever the :meth:`Session.rollback`[39;49;00m
+    [33m    or :meth:`Session.commit` methods are called, so that new[39;49;00m
+    [33m    state can be loaded for the new transaction.   For this reason,[39;49;00m
+    [33m    calling :meth:`Session.expire` only makes sense for the specific[39;49;00m
+    [33m    case that a non-ORM SQL statement was emitted in the current[39;49;00m
+    [33m    transaction.[39;49;00m
+    [33m[39;49;00m
+    [33m    :param instance: The instance to be refreshed.[39;49;00m
+    [33m    :param attribute_names: optional list of string attribute names[39;49;00m
+    [33m      indicating a subset of attributes to be expired.[39;49;00m
+    [33m[39;49;00m
+    [33m    .. seealso::[39;49;00m
+    [33m[39;49;00m
+    [33m        :ref:`session_expire` - introductory material[39;49;00m
+    [33m[39;49;00m
+    [33m        :meth:`.Session.expire`[39;49;00m
+    [33m[39;49;00m
+    [33m        :meth:`.Session.refresh`[39;49;00m
+    [33m[39;49;00m
+    [33m        :meth:`_orm.Query.populate_existing`[39;49;00m
+    [33m[39;49;00m
+    [33m    """[39;49;00m[90m[39;49;00m
+        [94mtry[39;49;00m:[90m[39;49;00m
+            state = attributes.instance_state(instance)[90m[39;49;00m
+        [94mexcept[39;49;00m exc.NO_STATE [94mas[39;49;00m err:[90m[39;49;00m
+            [94mraise[39;49;00m exc.UnmappedInstanceError(instance) [94mfrom[39;49;00m[90m [39;49;00m[04m[96merr[39;49;00m[90m[39;49;00m
+>       [96mself[39;49;00m._expire_state(state, attribute_names)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py[0m:3274: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.Session object at 0x000001AEB4A99F90>
+state = <sqlalchemy.orm.state.InstanceState object at 0x000001AEB4A506E0>
+attribute_names = None
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_expire_state[39;49;00m([90m[39;49;00m
+        [96mself[39;49;00m,[90m[39;49;00m
+        state: InstanceState[Any],[90m[39;49;00m
+        attribute_names: Optional[Iterable[[96mstr[39;49;00m]],[90m[39;49;00m
+    ) -> [94mNone[39;49;00m:[90m[39;49;00m
+>       [96mself[39;49;00m._validate_persistent(state)[90m[39;49;00m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py[0m:3281: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <sqlalchemy.orm.session.Session object at 0x000001AEB4A99F90>
+state = <sqlalchemy.orm.state.InstanceState object at 0x000001AEB4A506E0>
+
+    [0m[94mdef[39;49;00m[90m [39;49;00m[92m_validate_persistent[39;49;00m([96mself[39;49;00m, state: InstanceState[Any]) -> [94mNone[39;49;00m:[90m[39;49;00m
+        [94mif[39;49;00m [95mnot[39;49;00m [96mself[39;49;00m.identity_map.contains_state(state):[90m[39;49;00m
+>           [94mraise[39;49;00m sa_exc.InvalidRequestError([90m[39;49;00m
+                [33m"[39;49;00m[33mInstance [39;49;00m[33m'[39;49;00m[33m%s[39;49;00m[33m'[39;49;00m[33m is not persistent within this Session[39;49;00m[33m"[39;49;00m[90m[39;49;00m
+                % state_str(state)[90m[39;49;00m
+            )[90m[39;49;00m
+[1m[31mE           sqlalchemy.exc.InvalidRequestError: Instance '<Lead at 0x1aeb4a9a350>' is not persistent within this Session[0m
+
+[1m[31m..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py[0m:4139: InvalidRequestError
+------------------------------ Captured log call ------------------------------
+[31m[1mERROR   [0m app.agents.routing_agent:routing_agent.py:121 Routing failed for lead 59810c10-0d0c-4122-8e4e-e83f66222fbc ù rolling back.
+Traceback (most recent call last):
+  File "C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend\app\agents\routing_agent.py", line 110, in route
+    return await self._route_hot(lead, qualification)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend\app\agents\routing_agent.py", line 136, in _route_hot
+    email: dict[str, str] = await self._oa.generate_outreach(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        _lead_to_dict(lead), self._tone
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 2333, in _execute_mock_call
+    raise effect
+RuntimeError: fail
+[33m============================== warnings summary ===============================[0m
+..\..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\T Shivasri\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_email_drafts_api.py::TestApproveDraft::test_rollback_on_provider_failure
+  C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend\tests\test_email_drafts_api.py:62: SAWarning: transaction already deassociated from connection
+    tx.rollback()
+
+tests/test_routing_agent.py::TestTransactionRollback::test_lead_status_unchanged_after_rollback
+  C:\Users\T Shivasri\OneDrive\Desktop\Lead Qualification & Outreach Agent\backend\tests\test_routing_agent.py:78: SAWarning: transaction already deassociated from connection
+    transaction.rollback()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[36m[1m=========================== short test summary info ===========================[0m
+[31mFAILED[0m tests/test_email_drafts_api.py::[1mTestApproveDraft::test_rollback_on_provider_failure[0m - assert None is not None
+[31mFAILED[0m tests/test_routing_agent.py::[1mTestTransactionRollback::test_lead_status_unchanged_after_rollback[0m - sqlalchemy.exc.InvalidRequestError: Instance '<Lead at 0x1aeb4a9a350>' is n...
+[31m======================== [31m[1m2 failed[0m, [33m3 warnings[0m[31m in 1.35s[0m[31m ========================[0m
